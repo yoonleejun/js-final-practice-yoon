@@ -12,6 +12,30 @@
  * @param {Array} expenses - 지출 객체 배열
  */
 export function renderExpenses(expenses) {
-  const tbody = document.getElementById('expense-list');
+  const tbody = document.getElementById("expense-list");
   // TODO: tbody에 지출 목록을 렌더링하세요
+  tbody.innerHTML = "";
+  expenses.forEach(function (expense) {
+    const tr = document.createElement("tr");
+    const tdDate = document.createElement("td");
+    tdDate.textContent = expense.date;
+    const tdCate = document.createElement("td");
+    tdCate.textContent = expense.category;
+    const tdDes = document.createElement("td");
+    tdDes.textContent = expense.description;
+    const tdAmount = document.createElement("td");
+    tdAmount.textContent = expense.amount.toLocaleString();
+    const tdBtn = document.createElement("td");
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "삭제";
+    deleteBtn.className = "btn-delete";
+    deleteBtn.dataset.id = expense.id;
+    tdBtn.appendChild(deleteBtn);
+    tr.appendChild(tdDate);
+    tr.appendChild(tdCate);
+    tr.appendChild(tdDes);
+    tr.appendChild(tdAmount);
+    tr.appendChild(tdBtn);
+    tbody.appendChild(tr);
+  });
 }
